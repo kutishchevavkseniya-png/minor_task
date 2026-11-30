@@ -1,0 +1,26 @@
+{
+    "author": {
+        "name": "Кутищева Ксения Андреевна",
+        "email": "kakutischeva@edu.hse.ru",
+        "photo": "images/author.jpg",
+        "workOne": "https://kutishchevavkseniya-png.github.io/minor_task/",
+        "workTwo": "https://kutishchevavkseniya-png.github.io/minor_task/kr2/"
+    },
+    "program": {
+        "name": "Бизнес-информатика",
+        "description": "Четырёхлетняя программа бакалавриата Высшей школы бизнеса НИУ ВШЭ в Москве объединяет информатику, экономику и менеджмент. Студенты учатся анализировать данные, моделировать бизнес-процессы и проектировать информационные системы.",
+        "url": "https://www.hse.ru/ba/bi/"
+    },
+    "director": {
+        "name": "Зараменских Евгений Петрович",
+        "email": "ezaramenskikh@hse.ru",
+        "photo": "images/program-director.jpg",
+        "url": "https://www.hse.ru/org/persons/26435692/"
+    },
+    "manager": {
+        "name": "Солдатов Иван Алексеевич",
+        "email": "isoldatov@hse.ru",
+        "photo": "images/program-manager.jpg",
+        "url": "https://www.hse.ru/org/persons/452824265/"
+    }
+}

@@ -138,6 +138,23 @@ img[src$="/raincoat.jpg"] {
     font-weight: 700;
 }
 
+.profile {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+.profile-photo {
+    object-fit: cover;
+    border-radius: 0.25rem;
+}
+
+.profile-name {
+    font-weight: 700;
+}
+
 .size-table,
 .order-form {
     max-width: 38rem;
