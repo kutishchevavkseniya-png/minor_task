@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Страница не найдена — Leo Wear</title>
+    <script>
+        const legacyPage = window.location.pathname.match(
+            /^\/minor_task\/(algorithm|catalog|contacts|order|passport-dom|passport-latin|raincoat-photo|sizes)\.html$/
+        );
+        if (legacyPage) {
+            window.location.replace("/minor_task/kr1/" + legacyPage[1] + ".html"
+                + window.location.search + window.location.hash);
+        }
+    </script>
+</head>
+<body>
+    <h1>Страница не найдена</h1>
+    <p><a href="/minor_task/kr1/">Открыть КР1</a></p>
+    <p><a href="/minor_task/kr2/">Открыть КР2</a></p>
+</body>
+</html>
