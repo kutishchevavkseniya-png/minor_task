@@ -129,7 +129,16 @@ img[src$="/raincoat.jpg"] {
     object-position: center 16%;
 }
 
-.product-image[src$="/overall.jpg"] {
+.product-image[src$="/hoodie.jpg"] {
+    object-position: center 33%;
+}
+
+.product-image[src$="/fleece.jpg"] {
+    object-position: center 8%;
+}
+
+.product-image[src$="/overall.jpg"],
+.product-image[src$="/vest.jpg"] {
     background: #f4f2f2;
     object-fit: contain;
 }
