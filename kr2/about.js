@@ -1,7 +1,9 @@
-function fillProfile(section, person) {
+function fillProfile(selector, person) {
+    const section = document.querySelector(selector);
     const photo = section.querySelector(".profile-photo");
     photo.src = person.photo;
     photo.alt = person.name;
+
     section.querySelector(".profile-name").textContent = person.name;
 
     const email = section.querySelector(".profile-email");
@@ -9,41 +11,21 @@ function fillProfile(section, person) {
     email.textContent = person.email;
 }
 
-async function loadAbout() {
-    const message = document.querySelector("#about-message");
+fetch("data/about.json")
+    .then(response => response.json())
+    .then(data => {
+        fillProfile("#author", data.author);
+        document.querySelector("#work-one").href = data.author.workOne;
+        document.querySelector("#work-two").href = data.author.workTwo;
 
-    try {
-        const response = await fetch("data/about.json");
-        if (!response.ok) {
-            throw new Error("Не удалось загрузить информацию об авторе");
-        }
+        document.querySelector("#program-name").textContent = data.program.name;
+        document.querySelector("#program-description").textContent = data.program.description;
+        document.querySelector("#program-link").href = data.program.url;
 
-        const { author, program, director, manager } = await response.json();
+        fillProfile("#director", data.director);
+        document.querySelector("#director .profile-link").href = data.director.url;
 
-        fillProfile(document.querySelector("#author"), author);
-        document.querySelector("#work-one").href = author.workOne;
-        document.querySelector("#work-two").href = author.workTwo;
-
-        document.querySelector("#program-name").textContent = program.name;
-        document.querySelector("#program-description").textContent = program.description;
-        document.querySelector("#program-link").href = program.url;
-
-        const directorCard = document.querySelector("#director");
-        fillProfile(directorCard, director);
-        directorCard.querySelector(".profile-link").href = director.url;
-
-        const managerCard = document.querySelector("#manager");
-        fillProfile(managerCard, manager);
-        managerCard.querySelector(".profile-link").href = manager.url;
-
-        document.querySelector("#about-content").hidden = false;
-        if (window.location.hash) {
-            document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-        }
-    } catch {
-        message.hidden = false;
-        message.textContent = "Не удалось загрузить информацию. Обновите страницу.";
-    }
-}
-
-loadAbout();
+        fillProfile("#manager", data.manager);
+        document.querySelector("#manager .profile-link").href = data.manager.url;
+    })
+    .catch(error => console.error("Не удалось загрузить данные об авторе:", error));

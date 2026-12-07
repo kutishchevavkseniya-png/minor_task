@@ -33,33 +33,15 @@
             <a href="#warm">Свитеры, худи и комбинезоны</a>
         </nav>
 
-        <p id="catalog-message" role="status" hidden></p>
-
         <section id="jackets" class="content-section">
             <h2>Куртки и жилеты</h2>
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3" data-category="outdoor"></div>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3" id="outdoor-products"></div>
         </section>
 
         <section id="warm" class="content-section">
             <h2>Свитеры, худи и комбинезоны</h2>
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3" data-category="warm"></div>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3" id="warm-products"></div>
         </section>
-
-        <noscript><p>Включите JavaScript, чтобы увидеть карточки каталога.</p></noscript>
-
-        <template id="product-card">
-            <article class="col">
-                <div class="card h-100">
-                    <img class="card-img-top product-image" alt="" width="360" height="270" loading="lazy">
-                    <div class="card-body d-flex flex-column align-items-start">
-                        <h3 class="card-title"></h3>
-                        <p class="card-text"></p>
-                        <p class="product-price mt-auto mb-3"></p>
-                        <a class="btn btn-outline-primary product-order" href="order.html">Выбрать</a>
-                    </div>
-                </div>
-            </article>
-        </template>
 
         <p class="back-to-top"><a href="#top">К началу страницы</a></p>
     </main>

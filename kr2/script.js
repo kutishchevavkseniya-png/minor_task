@@ -1,50 +1,24 @@
-async function loadCatalog(template) {
-    const message = document.querySelector("#catalog-message");
-
-    try {
-        const response = await fetch("data/products.json");
-        if (!response.ok) {
-            throw new Error("Не удалось загрузить каталог");
-        }
-
-        const products = await response.json();
-        const rubles = new Intl.NumberFormat("ru-RU");
-
-        for (const product of products) {
-            const card = template.content.cloneNode(true);
-            const photo = card.querySelector("img");
-            photo.src = "images/" + product.image;
-            photo.alt = product.alt;
-            card.querySelector(".card-title").textContent = product.name;
-            card.querySelector(".card-text").textContent = product.description;
-            card.querySelector(".product-price").textContent = rubles.format(product.price) + " ₽";
-
-            const orderLink = card.querySelector(".product-order");
-            orderLink.href = "order.html?product=" + encodeURIComponent(product.id);
-            orderLink.setAttribute("aria-label", "Выбрать " + product.name);
-
-            const category = document.querySelector('[data-category="' + product.category + '"]');
-            category.append(card);
-        }
-
-        message.hidden = true;
-    } catch {
-        message.hidden = false;
-        message.textContent = "Не удалось загрузить каталог. Обновите страницу.";
-    }
+function showProducts(selector, products) {
+    document.querySelector(selector).innerHTML = products.map(product => `
+        <article class="col">
+            <div class="card h-100">
+                <img class="card-img-top product-image" src="images/${product.image}"
+                    alt="${product.alt}" width="360" height="270" loading="lazy">
+                <div class="card-body d-flex flex-column align-items-start">
+                    <h3 class="card-title">${product.name}</h3>
+                    <p class="card-text">${product.description}</p>
+                    <p class="product-price mt-auto mb-3">${product.price} ₽</p>
+                    <a class="btn btn-outline-primary" href="order.html">К заказу</a>
+                </div>
+            </div>
+        </article>
+    `).join("");
 }
 
-const cardTemplate = document.querySelector("#product-card");
-
-if (cardTemplate) {
-    loadCatalog(cardTemplate);
-}
-
-const productSelect = document.querySelector("#product");
-
-if (productSelect) {
-    const selectedId = new URLSearchParams(window.location.search).get("product");
-    if (Array.from(productSelect.options).some((option) => option.value === selectedId)) {
-        productSelect.value = selectedId;
-    }
-}
+fetch("data/products.json")
+    .then(response => response.json())
+    .then(products => {
+        showProducts("#outdoor-products", products.filter(product => product.category === "outdoor"));
+        showProducts("#warm-products", products.filter(product => product.category === "warm"));
+    })
+    .catch(error => console.error("Не удалось загрузить каталог:", error));

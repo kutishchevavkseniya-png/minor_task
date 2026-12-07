@@ -28,69 +28,64 @@
 
     <main class="container main-content">
         <h1>Об авторе</h1>
-        <p id="about-message" role="status" hidden></p>
-        <noscript><p>Включите JavaScript, чтобы открыть информацию об авторе.</p></noscript>
+        <nav class="section-links" aria-label="На этой странице">
+            <a href="#author">Автор сайта</a>
+            <a href="#program">Программа</a>
+            <a href="#team">Команда программы</a>
+        </nav>
 
-        <div id="about-content" hidden>
-            <nav class="section-links" aria-label="На этой странице">
-                <a href="#author">Автор сайта</a>
-                <a href="#program">Программа</a>
-                <a href="#team">Команда программы</a>
-            </nav>
+        <section id="author" class="content-section">
+            <h2>Автор сайта</h2>
+            <div class="profile">
+                <img class="profile-photo" alt="" width="112" height="112">
+                <div>
+                    <p class="profile-name mb-1"></p>
+                    <p class="mb-2"><a class="profile-email"></a></p>
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a id="work-one">КР1</a></li>
+                        <li class="list-inline-item"><a id="work-two">КР2</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-            <section id="author" class="content-section">
-                <h2>Автор сайта</h2>
-                <div class="profile">
-                    <img class="profile-photo" alt="" width="112" height="112">
-                    <div>
-                        <p class="profile-name mb-1"></p>
-                        <p class="mb-2"><a class="profile-email"></a></p>
-                        <ul class="list-inline mb-0">
-                            <li class="list-inline-item"><a id="work-one">КР1</a></li>
-                            <li class="list-inline-item"><a id="work-two">КР2</a></li>
-                        </ul>
+        <section id="program" class="content-section">
+            <h2>Образовательная программа</h2>
+            <h3 id="program-name"></h3>
+            <p id="program-description"></p>
+            <p><a id="program-link">Сайт программы</a></p>
+        </section>
+
+        <section id="team" class="content-section">
+            <h2>Команда программы</h2>
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+                <article id="director" class="col">
+                    <h3>Академический руководитель</h3>
+                    <div class="profile">
+                        <img class="profile-photo" alt="" width="112" height="112">
+                        <div>
+                            <p class="profile-name mb-1"></p>
+                            <p class="mb-1"><a class="profile-email"></a></p>
+                            <p class="mb-0"><a class="profile-link">Профиль на сайте ВШЭ</a></p>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </article>
 
-            <section id="program" class="content-section">
-                <h2>Образовательная программа</h2>
-                <h3 id="program-name"></h3>
-                <p id="program-description"></p>
-                <p><a id="program-link">Сайт программы</a></p>
-            </section>
-
-            <section id="team" class="content-section">
-                <h2>Команда программы</h2>
-                <div class="row row-cols-1 row-cols-md-2 g-3">
-                    <article id="director" class="col">
-                        <h3>Академический руководитель</h3>
-                        <div class="profile">
-                            <img class="profile-photo" alt="" width="112" height="112">
-                            <div>
-                                <p class="profile-name mb-1"></p>
-                                <p class="mb-1"><a class="profile-email"></a></p>
-                                <p class="mb-0"><a class="profile-link">Профиль на сайте ВШЭ</a></p>
-                            </div>
+                <article id="manager" class="col">
+                    <h3>Менеджер программы</h3>
+                    <div class="profile">
+                        <img class="profile-photo" alt="" width="112" height="112">
+                        <div>
+                            <p class="profile-name mb-1"></p>
+                            <p class="mb-1"><a class="profile-email"></a></p>
+                            <p class="mb-0"><a class="profile-link">Профиль на сайте ВШЭ</a></p>
                         </div>
-                    </article>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-                    <article id="manager" class="col">
-                        <h3>Менеджер программы</h3>
-                        <div class="profile">
-                            <img class="profile-photo" alt="" width="112" height="112">
-                            <div>
-                                <p class="profile-name mb-1"></p>
-                                <p class="mb-1"><a class="profile-email"></a></p>
-                                <p class="mb-0"><a class="profile-link">Профиль на сайте ВШЭ</a></p>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <p class="back-to-top"><a href="#top">К началу страницы</a></p>
-        </div>
+        <p class="back-to-top"><a href="#top">К началу страницы</a></p>
     </main>
 
     <footer class="site-footer">
